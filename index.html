@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ถามจริงตอบจริง</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffeef8;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #d63384;
+            transition: 0.3s;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        #yesBtn {
+            background-color: #ff4d94;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s all ease-in-out;
+            z-index: 999;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="question">รักเค้าไหม? ❤️</h1>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="answered()">รักมาก</button>
+            <button id="noBtn" onmouseover="moveButton()">ไม่รัก</button>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 1.2;
+        let clickCount = 0;
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // สุ่มที่อยู่ใหม่ให้ปุ่ม "ไม่รัก"
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // ขยายปุ่ม "รักมาก" ทุกครั้งที่พยายามกดปุ่มไม่รัก
+            yesSize += 0.5;
+            yesBtn.style.transform = `scale(${yesSize})`;
+            
+            // ถ้าพยายามกดเยอะๆ ปุ่ม "ไม่รัก" จะหายไปเลย
+            clickCount++;
+            if(clickCount > 5) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function answered() {
+            document.body.innerHTML = `
+                <h1 style="color: #ff4d94; font-size: 3rem; text-align: center;">
+                    รู้อยู่แล้วว่าต้องรัก<br>
+                </h1>
+            `;
+        }
+    </script>
+</body>
+</html>
